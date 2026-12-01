@@ -1,10 +1,10 @@
 all: server client
 
 client:
-	gcc client.c -o client.out -g
+	gcc -Wall -g -o client.out client.c
 
 server:
-	gcc server.c -o server.out -g
+	gcc -Wall -g -o server.out server.c
 
 clean:
 	rm *.out

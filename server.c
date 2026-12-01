@@ -16,6 +16,7 @@ int main(int argc, char **argv)
 {
     int SocketFD, NewSocketFD, PortNum, ClientLength;
     char Buffer[256];
+    int NumBuffer[10] = {};
     struct sockaddr_in ServerAddress, ClientAddress;
     int n;
 
@@ -59,8 +60,7 @@ int main(int argc, char **argv)
 
     // NOTE: Prompting the user to generate 
 
-    bzero(Buffer, 256);
-    n = read(NewSocketFD, Buffer, 255);
+    n = recv(NewSocketFD, Buffer, 255);
     if (n < 0)
     {
         Error("ERROR: Failed to read from socket");
@@ -73,6 +73,10 @@ int main(int argc, char **argv)
     {
         Error("ERROR: Failed to write to socket");
     }
+
+    printf("Closing sockets...\n");
+    close(SocketFD);
+    close(NewSocketFD);
 
     return (0);
 }
